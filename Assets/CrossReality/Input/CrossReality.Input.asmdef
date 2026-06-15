@@ -1,0 +1,14 @@
+{
+    "name": "CrossReality.Input",
+    "rootNamespace": "CrossReality.Input",
+    "references": ["CrossReality.Core", "Unity.InputSystem"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
