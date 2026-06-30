@@ -1,0 +1,14 @@
+{
+    "name": "CrossReality.AI",
+    "rootNamespace": "CrossReality.AI",
+    "references": ["CrossReality.Core", "Unity.ML-Agents"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
