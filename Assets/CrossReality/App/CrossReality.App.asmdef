@@ -1,0 +1,14 @@
+{
+    "name": "CrossReality.App",
+    "rootNamespace": "CrossReality.App",
+    "references": ["CrossReality.Core", "CrossReality.Input", "CrossReality.AI", "CrossReality.Testing", "Unity.InputSystem", "Unity.ML-Agents", "Unity.InferenceEngine"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
