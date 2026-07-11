@@ -1,0 +1,14 @@
+{
+    "name": "CrossReality.Editor",
+    "rootNamespace": "CrossReality.Editor",
+    "references": ["CrossReality.AI", "CrossReality.App", "Unity.ML-Agents"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
