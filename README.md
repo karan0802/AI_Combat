@@ -4,6 +4,20 @@ One arena, one trained enemy, four moves. Desktop and tabletop AR now, VR later.
 
 **Status: starter project, never opened in Unity yet.** See [What has been checked](#what-has-been-checked).
 
+## First run
+
+1. In Unity Hub, install **6000.3.30f1** (Unity 6.3 LTS). Add **Android Build Support** when you start AR, and **iOS Build Support** too (the final iOS build needs a Mac with Xcode).
+2. In the Hub, choose **Add > Add project from disk** and pick this folder. The first import can take several minutes.
+3. If Unity asks to enable the new input backends and restart, choose **Yes**. If it doesn't ask, set **Edit > Project Settings > Player > Active Input Handling** to **Input System Package (New)**.
+4. Choose **Cross Reality > Create starter scene**, then press Play.
+5. Commit the `.meta` files, `Packages/packages-lock.json` and `ProjectSettings` files that Unity creates. Unity uses `.meta` files to link assets, so a missing one breaks references.
+
+You should see two capsules, with health and stamina in the corner. Move with WASD, attack with the left mouse button, hold the right one to block, and dodge with Space. R restarts. Capsules change colour with their action: yellow attack, blue block, white dodge, magenta stunned.
+
+To run the tests, open **Window > General > Test Runner**.
+
+The project starts on Unity's built-in renderer. To use URP, which is installed, create **Assets > Create > Rendering > URP Asset (with Universal Renderer)** and select it in **Project Settings > Graphics**. Do this before making materials.
+
 ## Layout
 
 An assembly definition (`.asmdef`) is Unity's version of a library target: it sets what may depend on what, and speeds up compiling.
