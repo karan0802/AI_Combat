@@ -1,0 +1,14 @@
+{
+    "name": "CrossReality.Tests.PlayMode",
+    "rootNamespace": "CrossReality.Tests.PlayMode",
+    "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "CrossReality.Core", "CrossReality.Input", "CrossReality.AI", "CrossReality.Testing", "CrossReality.App"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
