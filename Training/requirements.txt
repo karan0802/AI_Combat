@@ -1,0 +1,4 @@
+# Needs Python 3.10.12 (mlagents 1.1.0 refuses anything newer). CPU PyTorch is enough.
+setuptools<81 # mlagents 1.1.0 imports pkg_resources, which newer versions removed
+torch>=2.1.1,<=2.8.0
+mlagents==1.1.0
