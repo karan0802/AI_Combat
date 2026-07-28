@@ -43,3 +43,24 @@ Player, agent and bot all implement `IInteractionProvider.ReadInput(tick)`, so t
 | `VRInputProvider` | Placeholder that throws, for Phase 2 |
 
 There is no AR Foundation code yet. Plane detection and placement get their own `AR` assembly when that work starts.
+
+## Training setup
+
+ML-Agents' Python package needs **Python 3.10.12**:
+
+```
+conda create -n mlagents python=3.10.12
+conda activate mlagents
+pip install -r Training/requirements.txt
+mlagents-learn --help
+```
+
+To train, choose **Cross Reality > Create training scene** in Unity, run the command below, then press Play when it asks:
+
+```
+mlagents-learn Training/fighter.yaml --run-id=fighter01 --torch-device cpu
+```
+
+When it finishes, drag `results/fighter01/Fighter.onnx` into `Assets/CrossReality/Models`. On the `Match` object in the arena scene, set **Fighter 1** to **Agent** and drop the file into **Agent Model**.
+
+The network is small, so training runs on the CPU. These settings were tried on a Python copy of the fight, not in Unity: the enemy beat a scripted bot in 94% of fights after 1.2 million steps.
