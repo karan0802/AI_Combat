@@ -64,3 +64,12 @@ mlagents-learn Training/fighter.yaml --run-id=fighter01 --torch-device cpu
 When it finishes, drag `results/fighter01/Fighter.onnx` into `Assets/CrossReality/Models`. On the `Match` object in the arena scene, set **Fighter 1** to **Agent** and drop the file into **Agent Model**.
 
 The network is small, so training runs on the CPU. These settings were tried on a Python copy of the fight, not in Unity: the enemy beat a scripted bot in 94% of fights after 1.2 million steps.
+
+## CI
+
+`.github/workflows/unity.yml` runs the tests and then makes a Windows build, on pull requests and pushes to `main`. Add three repository secrets first, under **Settings > Secrets and variables > Actions**:
+
+- `UNITY_LICENSE`: the contents of `C:\ProgramData\Unity\Unity_lic.ulf`. If the file is missing, use **Unity Hub > Preferences > Licenses > Add > Get a free personal license**.
+- `UNITY_EMAIL` and `UNITY_PASSWORD`: your Unity sign-in.
+
+Never commit these. GameCI explains the details in its [activation guide](https://game.ci/docs/github/activation).

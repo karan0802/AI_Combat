@@ -1,0 +1,74 @@
+name: Unity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write # lets the test runner post its results
+
+concurrency:
+  group: unity-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+  UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+  UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+
+jobs:
+  test:
+    name: EditMode and PlayMode tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check that the Unity secrets are set
+        run: |
+          if [ -z "$UNITY_LICENSE" ] || [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
+            echo "::error::Add UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD as repository secrets. See README.md."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: Library
+          key: Library-test-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-test-
+      - uses: game-ci/unity-test-runner@v4
+        id: tests
+        with:
+          testMode: all
+          coverageEnabled: false
+          githubToken: ${{ github.token }}
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.tests.outputs.artifactsPath != ''
+        with:
+          name: test-results
+          path: ${{ steps.tests.outputs.artifactsPath }}
+
+  build:
+    name: Windows build
+    needs: test # one at a time, because a Personal licence has few seats
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: Library
+          key: Library-win-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-win-
+      - uses: game-ci/unity-builder@v6
+        with:
+          targetPlatform: StandaloneWindows64
+          buildName: CrossRealityCombat
+          buildMethod: CrossReality.Editor.ProjectSetup.BuildFromCommandLine
+          allowDirtyBuild: true # the build creates the starter scene if it is missing
+          versioning: None
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-build
+          path: build
