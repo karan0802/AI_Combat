@@ -73,3 +73,22 @@ The network is small, so training runs on the CPU. These settings were tried on 
 - `UNITY_EMAIL` and `UNITY_PASSWORD`: your Unity sign-in.
 
 Never commit these. GameCI explains the details in its [activation guide](https://game.ci/docs/github/activation).
+
+## What has been checked
+
+| Checked | How |
+|---|---|
+| All C# is valid | Compiled outside Unity against Unity 2021 reference libraries. Input System, ML-Agents, the editor API and the PlayMode test attribute were replaced by hand-written stand-ins, and everything was one assembly, so the `.asmdef` boundaries are untested |
+| Combat rules, bot and agent action mapping | 31 EditMode test cases pass outside Unity, including every case in the rules spec and 200 bot matches |
+| Package versions | Unity 6.3 docs, and Unity's own AR sample project for 6.3 |
+| CI container images exist for 6000.3.30f1 | Docker Hub |
+
+**Not checked:** opening the project, package installation, the other EditMode tests, the PlayMode tests, the starter scene, the CI workflow, any build, any phone, and any training in Unity.
+
+**Guesses:** the bot's odds, the camera position, and three combat details the spec leaves open:
+
+- Fighters keep turning while dodging, but not while stunned or recovering.
+- A press is remembered through the 8th tick after it.
+- A dodge pressed without enough stamina does nothing, even if attack was pressed on the same tick.
+
+**Known rough edge:** holding block at zero stamina makes the guard flicker on and off, because the spec lets block restart as soon as 1 stamina returns.
